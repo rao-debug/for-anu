@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Anoushey (Mishi) ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   📁 YOUR EXACT FILE & FOLDER SETUP (FOR GITHUB PAGES + GOOGLE SITES)
+   ============================================================================
+   Put this file (named index.html) alongside two folders: `images` and `music`.
+   All 8 of your uploaded photos are already wired in by their exact filenames:
+
+   your-folder/
+   ├── index.html
+   ├── images/
+   │   ├── lift.jpg          (Page 1 - Mirror selfie)
+   │   ├── nandos.jpg        (Page 1 - Nando's date)
+   │   ├── coffee.jpeg       (Page 2 - Mishi with mint coffee)
+   │   ├── usfunny.jpg       (Page 2 - Goofy selfie + Rao popup!)
+   │   ├── anudriving.jpg    (Page 3 - Mishi driving / Uncle PSA)
+   │   ├── uscafe.jpg        (Page 4 - Café/outing selfie)
+   │   ├── anusleep.jpg      (Page 5 - Sleeping peacefully in car)
+   │   ├── uswall.jpg        (Page 6 - Nighttime brick wall photo)
+   │   ├── album.jpg         (Optional: square cover art for music player)
+   │   └── photo9.jpg ... photo14.jpg  (Optional: extra photos auto-appear if added!)
+   └── music/
+       ├── oursong.mp3       (Plays on Page 1 & Page 6)
+       ├── sidhu.mp3         (Auto-plays on Page 3 Uncle PSA!)
+       └── soft.mp3          (Auto-plays on Page 5 Quiet Corner)
+   ============================================================================ */
+
+/* ===== THEME COLOURS ===== */
+:root{
+  --cream:#fbf3e6;
+  --blush:#f6d5d5;
+  --rose:#d98e98;
+  --red:#b5454f;
+  --wine:#6e1f2e;
+  --ink:#3a1a21;
+  --pastel:#f3e3c3;
+  --hand:'Caveat','Bradley Hand','Segoe Script',cursive;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font:16.5px/1.6 var(--serif);
+  overflow-x:hidden;
+  min-height:100dvh;
+  padding-top:3.6rem;
+  padding-bottom:calc(5.2rem + env(safe-area-inset-bottom));
+}
+/* subtle paper grain */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;z-index:99;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,h2{font:700 clamp(2rem,6.5vw,3.1rem)/1.06 var(--hand);color:var(--wine);margin:0 0 .25rem}
+.sub{font-style:italic;margin:0 0 1.25rem;color:var(--red);font-size:.98rem}
+
+button{
+  font:600 .9rem var(--serif);
+  cursor:pointer;
+  border:2px solid var(--wine);
+  background:var(--blush);
+  color:var(--wine);
+  border-radius:99px;
+  padding:.6rem 1.1rem;
+  min-height:42px;
+  margin:.25rem .3rem .1rem 0;
+  transition:transform .18s,background .18s,box-shadow .18s,color .18s;
+}
+button:hover{transform:translateY(-2px);background:var(--rose);color:#fff;box-shadow:2px 3px 0 var(--wine)}
+button:active{transform:scale(.96)}
+button.alt{background:#fffaf2}
+button.picked{
+  background:var(--wine);color:#fff;
+  box-shadow:2px 3px 0 var(--rose);
+  border-color:var(--wine);
+}
+button.picked::after{content:" ✓";font-weight:700}
+:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+
+/* TOP CHAPTER BAR */
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:70;
+  background:rgba(251,243,230,.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(110,31,46,.12);
+}
+#bar{height:4px;background:var(--red);width:0;transition:width .4s ease}
+.tabs{
+  display:flex;justify-content:center;gap:.35rem;padding:.45rem .6rem;
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  min-height:30px;padding:.2rem .75rem;margin:0;font-size:.8rem;
+  border:1.5px solid rgba(110,31,46,.25);background:#fffaf2;color:var(--wine);
+  white-space:nowrap;
+}
+.tab.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tab:hover{transform:none;box-shadow:none}
+
+/* BOTTOM NAVIGATION + MUSIC DOCK */
+#dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:75;
+  padding:.55rem .8rem calc(.55rem + env(safe-area-inset-bottom));
+  background:rgba(255,250,242,.95);backdrop-filter:blur(10px);
+  border-top:1px solid rgba(110,31,46,.14);
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+}
+#dock .navbtn{min-height:40px;padding:.45rem 1rem;margin:0;font-size:.88rem}
+#nextBtn{background:var(--wine);color:#fff;animation:pulseNext 2.4s infinite}
+#nextBtn:hover{background:var(--red)}
+@keyframes pulseNext{0%,100%{box-shadow:0 0 0 0 rgba(181,69,79,.4)}50%{box-shadow:0 0 0 6px rgba(181,69,79,0)}}
+
+#audioPill{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--pastel);color:var(--wine);
+  border:1.5px solid var(--rose);
+  padding:.25rem .65rem;border-radius:99px;
+  font-size:.78rem;max-width:46vw;
+}
+#trackLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#muteBtn{
+  min-height:26px;padding:.1rem .55rem;margin:0;font-size:.75rem;
+  background:var(--wine);color:#fff;border:0;
+}
+#muteBtn:hover{transform:none;box-shadow:none}
+
+/* PAGE TRANSITIONS */
+main{max-width:880px;margin:auto;padding:1.2rem 1.1rem 2rem}
+.page{display:none}
+.page.active{
+  display:block;
+  animation:pageTurn .52s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes pageTurn{
+  from{opacity:0;transform:translateY(18px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* CARDS & QUOTES */
+.card{
+  background:#fffaf2;
+  border-radius:22px;
+  padding:1.25rem;
+  box-shadow:0 8px 22px rgba(110,31,46,.09);
+  border:1px solid rgba(110,31,46,.09);
+  margin-bottom:1.15rem;
+}
+.msg{margin-top:.7rem;font-family:var(--hand);font-size:1.5rem;line-height:1.2;color:var(--red);min-height:1.2em}
+.quote-box{
+  background:linear-gradient(135deg,#fff8ef,#f9e5e5);
+  border-left:4px solid var(--red);
+  border-radius:16px;
+  padding:1rem 1.2rem;
+  margin:1rem 0 1.3rem;
+  font-style:italic;
+  color:var(--wine);
+}
+.quote-box span{display:block;font:700 1.3rem var(--hand);color:var(--red);font-style:normal;margin-top:.2rem}
+
+/* CONTEXTUAL POLAROIDS (SCATTERED ACROSS ALL 6 PAGES) */
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1rem;
+  margin:1.15rem auto;
+  max-width:560px;
+}
+.photo-grid.single{
+  grid-template-columns:1fr;
+  max-width:270px;
+}
+.pol{
+  width:100%;
+  background:#fff;padding:.55rem .55rem .5rem;
+  box-shadow:0 8px 20px rgba(58,26,33,.16);
+  cursor:pointer;transition:transform .25s;position:relative;
+  border:0;border-radius:4px;text-align:center;margin:0;font-weight:400;min-height:auto;
+}
+.pol:hover{transform:rotate(0deg) scale(1.04)!important;z-index:5;background:#fff;box-shadow:0 12px 26px rgba(58,26,33,.24)}
+.ph{
+  aspect-ratio:4/4.3;
+  background:repeating-linear-gradient(45deg,var(--blush),var(--blush) 8px,var(--pastel) 8px,var(--pastel) 16px);
+  position:relative;display:grid;place-items:center;font:.72rem var(--serif);color:var(--wine);overflow:hidden;border-radius:2px;padding:.3rem;
+}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.pol small{display:block;font:1.15rem/1.12 var(--hand);margin-top:.42rem;color:var(--ink)}
+.pol i{position:absolute;top:-10px;right:-4px;font-style:normal;font-size:1.3rem}
+
+/* ENVELOPE INTRO */
+#intro{
+  position:fixed;inset:0;z-index:100;
+  background:radial-gradient(circle at 30% 20%,var(--blush),var(--cream) 68%);
+  display:grid;place-items:center;text-align:center;padding:1.2rem;
+  transition:opacity .75s,transform .75s;overflow:auto;
+}
+#intro.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+.env{position:relative;width:min(290px,78vw);height:190px;margin:1.5rem auto 1rem}
+.env .back,.env .front{position:absolute;inset:0;border-radius:8px}
+.env .back{background:#e8b4b8}
+.env .front{
+  background:linear-gradient(135deg,transparent 50%,#e9a3aa 50%) left/51% 100% no-repeat,
+             linear-gradient(225deg,transparent 50%,#e9a3aa 50%) right/51% 100% no-repeat,
+             linear-gradient(0deg,#dc8d96 55%,transparent 55%);
+  z-index:3;
+}
+.flap{
+  position:absolute;top:0;left:0;width:100%;height:102px;background:#d17781;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;
+  transition:transform .65s,z-index 0s .32s;z-index:4;
+}
+.seal{position:absolute;left:50%;top:74px;transform:translateX(-50%);z-index:5;font-size:1.8rem;transition:opacity .25s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.paper{position:absolute;left:8%;right:8%;top:10px;height:160px;background:#fff;border-radius:4px;z-index:2;transition:transform .8s .45s}
+.env.open .paper{transform:translateY(-82px)}
+#letter{
+  display:none;max-width:480px;background:#fffaf2;padding:1.5rem;border-radius:14px;
+  box-shadow:0 12px 32px rgba(110,31,46,.18);text-align:left;transform:rotate(-.5deg);
+}
+#letter p{margin:.6rem 0}
+.hand{font-family:var(--hand);font-size:1.55rem;color:var(--wine)}
+
+/* MUSIC PLAYER CARD */
+.music{
+  display:flex;gap:1rem;flex-wrap:wrap;align-items:center;
+  background:var(--wine);color:var(--cream);border-radius:22px;padding:1.1rem;
+}
+.music .ph{width:92px;aspect-ratio:1;border-radius:14px;flex:none}
+.music .info{flex:1;min-width:200px}
+.music input[type=range]{width:100%;accent-color:var(--rose)}
+.music h3{margin:0;font:700 1.6rem var(--hand)}
+.spin .ph{animation:sp 9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* FLIP CARDS */
+.reasons-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+@media(min-width:680px){.reasons-grid{grid-template-columns:repeat(3,1fr)}}
+.flip{perspective:800px;height:132px;cursor:pointer;border:0;background:none;padding:0;margin:0;border-radius:18px;min-height:auto}
+.flip:hover{transform:none;background:none;box-shadow:none;color:inherit}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on>div{transform:rotateY(180deg)}
+.flip span{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;
+  display:grid;place-items:center;padding:.8rem;text-align:center;
+  box-shadow:0 5px 14px rgba(110,31,46,.11);
+}
+.flip .f{background:var(--blush);font:700 1.4rem/1.1 var(--hand);color:var(--wine)}
+.flip .b{background:var(--wine);color:var(--cream);transform:rotateY(180deg);font-size:.88rem;line-height:1.35}
+
+/* SIDHU MOOSEWALA PSA */
+.psa{
+  background:linear-gradient(135deg,#fff5e4,#ffe4e4);
+  border:3px solid var(--wine);
+  border-radius:24px;
+  padding:1.35rem;
+  box-shadow:6px 6px 0 var(--wine);
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--wine);color:#fff;
+  font:700 .76rem var(--serif);letter-spacing:.05em;text-transform:uppercase;
+  padding:.3rem .75rem;border-radius:99px;margin-bottom:.5rem;
+}
+.eq{display:inline-flex;gap:2px;height:12px;align-items:flex-end}
+.eq i{display:block;width:3px;background:#ffd166;animation:eq .55s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.18s}
+.eq i:nth-child(3){animation-delay:.36s}
+@keyframes eq{from{height:3px}to{height:12px}}
+.wob{display:inline-block;animation:wob .45s 4}
+@keyframes wob{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+
+/* PERSONAL QUIZ & MULTI-SELECT */
+.quiz-q{margin-bottom:1.15rem;padding-bottom:1.05rem;border-bottom:1px dashed rgba(110,31,46,.16)}
+.quiz-q:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.quiz-q p{margin:0 0 .45rem;font-weight:600;color:var(--wine)}
+.hint-tag{font-size:.78rem;font-weight:400;color:var(--red);font-style:italic}
+.text-in-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.35rem}
+.text-in-row input{
+  flex:1;min-width:180px;padding:.6rem 1rem;border:2px solid var(--rose);
+  border-radius:99px;font:16px var(--serif);background:#fff;color:var(--ink);
+}
+.shake{animation:shake .38s ease}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* RAO POP-UP MODAL */
+#raoModal{
+  position:fixed;inset:0;background:rgba(42,13,20,.88);z-index:96;
+  display:none;place-items:center;padding:1.2rem;text-align:center;
+}
+#raoModal.show{display:grid;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.rao-card{
+  background:#fffaf2;border:3px solid var(--wine);border-radius:26px;
+  padding:1.4rem;max-width:360px;width:100%;
+  box-shadow:0 16px 40px rgba(0,0,0,.4);
+  animation:popCard .35s cubic-bezier(.22,1.3,.36,1);
+}
+@keyframes popCard{from{transform:scale(.82)}to{transform:scale(1)}}
+.rao-card .ph{
+  width:190px;height:190px;aspect-ratio:1;margin:.6rem auto;border-radius:50%;
+  border:4px solid var(--rose);box-shadow:0 8px 20px rgba(110,31,46,.2);
+}
+
+/* SOFT CORNER PAGE */
+.soft-panel{
+  background:linear-gradient(160deg,#3a1a21,#26101c);
+  color:var(--cream);
+  border-radius:26px;
+  padding:1.8rem 1.3rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(58,26,33,.25);
+}
+.soft-panel h2{color:var(--blush)}
+.star{position:absolute;color:#ffe9b0;animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.2;transform:scale(.65)}}
+
+/* WISH JAR & SUMMARY */
+.jar{
+  border:3.5px solid var(--rose);border-radius:18px 18px 46px 46px;min-height:135px;
+  padding:.85rem;display:flex;flex-wrap:wrap;gap:.45rem;align-content:flex-end;
+  background:#fff;position:relative;margin-top:.85rem;
+}
+.jar::before{content:"";position:absolute;top:-12px;left:16%;right:16%;height:10px;background:var(--rose);border-radius:8px}
+.note{background:var(--pastel);padding:.35rem .65rem;font:1.2rem/1.1 var(--hand);box-shadow:1px 2px 4px rgba(0,0,0,.14);animation:drop .5s ease-out}
+.note:nth-child(odd){transform:rotate(-2deg);background:var(--blush)}
+.note:nth-child(even){transform:rotate(2deg)}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}}
+.jar-in{display:flex;gap:.45rem;flex-wrap:wrap}
+.jar-in input{
+  flex:1;min-width:170px;padding:.6rem 1rem;border:2px solid var(--rose);
+  border-radius:99px;font:16px var(--serif);background:#fff;
+}
+.summary-box{
+  background:#fff;border:1.5px dashed var(--wine);border-radius:14px;
+  padding:.9rem;margin:.75rem 0;font-size:.9rem;white-space:pre-line;text-align:left;
+}
+
+/* LIGHTBOX & TOAST */
+#lb{position:fixed;inset:0;background:#2a0d14f2;z-index:95;display:none;place-items:center;padding:1rem;text-align:center;color:#fff}
+#lb.show{display:grid}
+#lb .ph{width:min(84vw,420px);aspect-ratio:1;margin:auto;border-radius:8px}
+#lb p{font:1.7rem var(--hand);margin:.7rem}
+#lb button{background:var(--cream)}
+
+#toast{
+  position:fixed;left:50%;top:3.8rem;transform:translate(-50%,-180%);
+  background:#fff;border-radius:14px;padding:.6rem 1rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:90;transition:transform .32s;
+  font:600 .9rem var(--serif);max-width:90vw;text-align:center;border-left:5px solid var(--red);
+}
+#toast.show{transform:translate(-50%,0)}
+.up{position:fixed;z-index:97;pointer-events:none;animation:up 2.3s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-105vh) rotate(var(--r));opacity:0}}
+.fl{position:fixed;pointer-events:none;z-index:1;opacity:.38;animation:fl 16s linear infinite}
+@keyframes fl{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-10vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fl{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ==================== 🎵 MUSIC MP3 HOLDERS ====================
+     Place your 3 MP3 files inside a folder named `music/`:
+     - music/oursong.mp3  (Romantic song for Page 1 & Page 6)
+     - music/sidhu.mp3    (Sidhu Moosewala track for Page 3 Uncle PSA)
+     - music/soft.mp3     (Calm soft music for Page 5 Quiet Corner)
+     OR paste direct online .mp3 links in `src="..."` or `CONFIG` below.
+-->
+<audio id="aud-romantic" src="music/oursong.mp3" preload="auto" loop></audio>
+<audio id="aud-sidhu"    src="music/sidhu.mp3"   preload="auto" loop></audio>
+<audio id="aud-soft"     src="music/soft.mp3"    preload="auto" loop></audio>
+
+<div id="toast" role="status"></div>
+
+<!-- TOP PROGRESS & CHAPTER TABS -->
+<header id="topbar">
+  <div id="bar"></div>
+  <nav class="tabs" id="tabBar" aria-label="Storybook chapters"></nav>
+</header>
+
+<!-- 0. ENVELOPE INTRO OVERLAY -->
+<div id="intro">
+  <div id="stage1">
+    <p class="hand" style="font-size:2.6rem;margin:0">Hey, Anoushey…</p>
+    <p style="margin:.2rem 0 .4rem;color:var(--red);font-style:italic">(or should I just say Mishi? ♡)</p>
+    <p style="max-width:360px;margin:.3rem auto 0">Rao made a tiny interactive corner of the internet just for you.</p>
+    <div class="env" id="env">
+      <div class="back"></div><div class="paper"></div><div class="front"></div>
+      <div class="flap"></div><div class="seal">♡</div>
+    </div>
+    <button id="openBtn">OPEN YOUR LETTER ♡</button>
+  </div>
+  <div id="letter">
+    <p>Dear <b>Anoushey</b>,</p>
+    <p>I was going to send you a normal message, then I remembered normal doesn’t really work when it’s <b>Mishi</b>.</p>
+    <p>Somewhere between the laughs, the dramatic reactions, and our quiet moments, you quietly became my favourite part of every week.</p>
+    <p class="hand">Tap through the pages. Turn your volume up a little. ♡</p>
+    <button id="enterBtn">START OUR LITTLE STORY ♡</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE-BY-PAGE STORYBOOK ==================== -->
+<main>
+
+  <!-- PAGE 1: WELCOME, ROMANTIC SONG & PHOTOS (lift.jpg + nandos.jpg) -->
+  <section class="page active" data-title="1. Us ♡" data-track="romantic">
+    <h1>Anoushey’s Little World</h1>
+    <p class="sub">made by Rao — for Mishi ♡</p>
+
+    <div class="quote-box">
+      “Some people feel like fireworks; you feel like coming home after a long day—and somehow still being excited to be there.”
+      <span>— for Anoushey</span>
+    </div>
+
+    <div class="photo-grid" id="photos-p1"></div>
+
+    <div class="music" id="mus">
+      <!-- Uses images/album.jpg if present, or falls back cleanly to images/lift.jpg -->
+      <div class="ph">
+        <span>Our Song</span>
+        <img src="images/album.jpg" alt="Album cover" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/lift.jpg';}else{this.remove();}">
+      </div>
+      <div class="info">
+        <h3 id="songT">Our Song</h3>
+        <div id="songA" style="opacity:.85;font-size:.88rem">Soundtrack for Anoushey &amp; Mishi</div>
+        <div style="display:flex;gap:.5rem;align-items:center;margin-top:.55rem">
+          <button id="pp" aria-label="Play or pause">❚❚ Pause</button>
+          <input type="range" id="prog" min="0" max="100" value="0" aria-label="Song progress">
+        </div>
+        <div id="aerr" style="font-size:.78rem;opacity:.85;margin-top:.25rem"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: THINGS I ADORE ABOUT MISHI & PHOTOS (coffee.jpeg + usfunny.jpg) -->
+  <section class="page" data-title="2. Mishi ✨" data-track="">
+    <h2>Little things I adore about Mishi</h2>
+    <p class="sub">tap any card to flip it — and tap any picture to zoom in</p>
+
+    <div class="reasons-grid" id="rs"></div>
+
+    <div class="photo-grid" id="photos-p2" style="margin-top:1.2rem"></div>
+
+    <div class="card" style="text-align:center">
+      <p style="margin:0 0 .4rem;font-weight:600;color:var(--wine)">Need an instant ego boost, Anoushey?</p>
+      <button id="complimentBtn">✨ Tap for a random truth about you</button>
+      <div class="msg" id="complimentMsg"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: SIDHU MOOSEWALA UNCLE PSA & PHOTO (anudriving.jpg) -->
+  <section class="page" data-title="3. Uncle PSA 🕶️" data-track="sidhu">
+    <div class="psa">
+      <div class="badge">
+        <span>🚨 OFFICIAL NEIGHBORHOOD WARNING</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <h2 style="margin-top:.2rem">Mishi, stop harassing innocent uncles with Sidhu Moosewala.</h2>
+      <p>An urgent public safety notice for <b>Anoushey</b>: local uncles are simply trying to drink their evening chai in peace without getting hit by full-volume Sidhu Moosewala bass every time you take the wheel.</p>
+
+      <div class="photo-grid single" id="photos-p3"></div>
+
+      <div id="uncleStage" style="font-size:2.4rem;text-align:center;margin:.5rem 0">👴☕ 🔊 🕶️</div>
+      <div style="text-align:center">
+        <button id="btnGuilty">I plead guilty (and I’ll do it again)</button>
+        <button id="btnUncles" class="alt">The uncles secretly loved the vibe</button>
+        <button id="btnBass" class="alt">🔊 Boost the bass</button>
+      </div>
+      <div class="msg" id="psaMsg" style="text-align:center" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: PERSONAL QUIZ, MULTI-CHOICE PLANS & PHOTO (uscafe.jpg) -->
+  <section class="page" data-title="4. Quiz &amp; Plans 👑" data-track="">
+    <h2>Quick Quiz &amp; Our Next Plans</h2>
+    <p class="sub">test your knowledge first, then pick everything you want below ♡</p>
+
+    <!-- CARD 1: PERSONALIZED QUIZ FOR ANOUSHEY -->
+    <div class="card" style="border:2px solid var(--rose)">
+      <h3 style="font:700 1.75rem var(--hand);color:var(--wine);margin:0 0 .6rem">👑 Pop Quiz for Mishi</h3>
+
+      <!-- Quiz Q1: Rao's Favourite Disney Princess -->
+      <div class="quiz-q">
+        <p>1. What is Rao’s favourite Disney princess? 👑</p>
+        <div class="text-in-row">
+          <input id="princessInput" type="text" maxlength="40" placeholder="Type your guess here…" aria-label="Rao's favourite Disney princess">
+          <button type="button" id="checkPrincessBtn">Check Answer</button>
+        </div>
+        <div class="msg" id="princessMsg" aria-live="polite"></div>
+      </div>
+
+      <!-- Quiz Q2: What does Anoushey like? (Triggers Rao Pop-up!) -->
+      <div class="quiz-q">
+        <p>2. What does Anoushey like the most? <span class="hint-tag">(choose wisely…)</span></p>
+        <div id="anousheyLikesOpts">
+          <button type="button" class="alt">🍫 Hershey’s Cookies ‘n’ Creme</button>
+          <button type="button" class="alt">🌷 Fresh Tulips</button>
+          <button type="button" class="alt">☕ Iced Coffee &amp; Chai</button>
+          <button type="button" class="alt">🍟 Stealing Rao’s Food</button>
+        </div>
+        <div class="msg" id="likesMsg" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid single" id="photos-p4"></div>
+
+    <!-- CARD 2: MULTI-CHOICE PREFERENCE PICKER -->
+    <div class="card">
+      <h3 style="font:700 1.75rem var(--hand);color:var(--wine);margin:0 0 .5rem">🥞 Help Rao plan our next move <span class="hint-tag">(select as many as you want!)</span></h3>
+
+      <div class="quiz-q">
+        <p>Saturday Nashta: The 6:00 AM Debate <span class="hint-tag">(multi-select)</span></p>
+        <div class="multi-opts" data-q="Saturday Nashta">
+          <button type="button" class="alt">⏰ 6:00 AM sharp (brave)</button>
+          <button type="button" class="alt">🥞 7:30 AM compromise</button>
+          <button type="button" class="alt">😴 9:00 AM sleepyhead</button>
+          <button type="button" class="alt">☕ Only if Rao brings chai first</button>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p>Pick our ideal date vibes <span class="hint-tag">(multi-select)</span></p>
+        <div class="multi-opts" data-q="Date Vibes">
+          <button type="button" class="alt">☕ Cozy aesthetic café</button>
+          <button type="button" class="alt">🚗 Late-night long drive</button>
+          <button type="button" class="alt">🎬 Movie &amp; cuddles</button>
+          <button type="button" class="alt">🧭 Random Lahore food hunt</button>
+          <button type="button" class="alt">🏺 Pottery / painting mess</button>
+          <button type="button" class="alt">🌇 Peaceful sunset spot</button>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p>If Rao shows up with food right now, bring: <span class="hint-tag">(multi-select)</span></p>
+        <div class="multi-opts" data-q="Food Cravings">
+          <button type="button" class="alt">🍫 Hershey’s Cookies ‘n’ Creme</button>
+          <button type="button" class="alt">🌷 Tulips + dessert</button>
+          <button type="button" class="alt">🍔 Loaded comfort food</button>
+          <button type="button" class="alt">☕ Iced coffee / karak chai</button>
+          <button type="button" class="alt">🍦 Midnight ice cream</button>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p>Little things that make Anoushey smile most <span class="hint-tag">(multi-select)</span></p>
+        <div class="multi-opts" data-q="What Makes Her Smile">
+          <button type="button" class="alt">💌 Random sweet texts</button>
+          <button type="button" class="alt">🕰️ Undivided quality time</button>
+          <button type="button" class="alt">🎁 Thoughtful mini surprises</button>
+          <button type="button" class="alt">🤍 Holding hands &amp; closeness</button>
+          <button type="button" class="alt">😂 Terrible jokes at 2 AM</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: SOFT EMOTIONAL CORNER & PHOTO (anusleep.jpg) -->
+  <section class="page" data-title="5. Quiet 🌙" data-track="soft">
+    <div class="soft-panel">
+      <span class="star" style="left:8%;top:12%">✦</span>
+      <span class="star" style="left:88%;top:20%;animation-delay:1s">✧</span>
+      <span class="star" style="left:14%;top:78%;animation-delay:2s">✦</span>
+      <span class="star" style="left:84%;top:76%;animation-delay:.5s">✧</span>
+
+      <h2>Not every moment has to be loud.</h2>
+      <p style="opacity:.92;max-width:520px;margin:.4rem auto 1rem">
+        I love our jokes and our chaos, Mishi. Truly. But my favourite part is how peaceful it feels even when you’re fast asleep on a car ride.
+      </p>
+
+      <div class="photo-grid single" id="photos-p5"></div>
+
+      <p style="max-width:520px;margin:.8rem auto">
+        No big plans. Just your hand in mine, talking about everything and nothing, or simply existing in the same quiet space.
+      </p>
+      <p class="hand" style="color:var(--blush);font-size:1.75rem;margin:.6rem 0">
+        “In a world that always rushes, Anoushey is my favourite place to slow down.”
+      </p>
+
+      <button id="stay" style="background:var(--blush);color:var(--wine)">🤍 Stay in this quiet moment</button>
+      <div class="msg" id="stayMsg" style="color:var(--blush)"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: WISH JAR, FINAL LETTER, PHOTO (uswall.jpg) & SEND ANSWERS BACK -->
+  <section class="page" data-title="6. Forever 💌" data-track="romantic">
+    <h2>One last page, Anoushey…</h2>
+    <p class="sub">drop a wish in our jar and send your answers back to Rao ♡</p>
+
+    <div class="card">
+      <div class="photo-grid single" id="photos-p6"></div>
+
+      <p>Whether you’re being dramatic <b>Mishi</b> or sweet <b>Anoushey</b>, I genuinely cherish having you in my life. Here’s to more laughter, more nashtas, more nonsense, and more of us.</p>
+
+      <!-- Playful Million Adventures Question -->
+      <div style="background:var(--cream);border:2px dashed var(--rose);border-radius:18px;padding:1rem;text-align:center;margin:1rem 0">
+        <p style="font:700 1.55rem/1.1 var(--hand);color:var(--wine);margin:0 0 .5rem">
+          So… are we going on approximately a million more adventures together?
+        </p>
+        <div id="advGameBtns">
+          <button id="yesAdvBtn">YES, 100% ♡</button>
+          <button id="noAdvBtn" class="alt">No</button>
+        </div>
+        <div class="msg" id="advGameMsg"></div>
+      </div>
+
+      <!-- Wish Jar -->
+      <h3 style="font:700 1.65rem var(--hand);color:var(--wine);margin:.6rem 0 .2rem">Our little wish jar 🫙</h3>
+      <div class="jar-in">
+        <input id="idea" maxlength="80" placeholder="Add a date idea or wish for us…" aria-label="Your idea">
+        <button id="addIdea">Drop in Jar ♡</button>
+      </div>
+      <div id="chips" style="margin-top:.35rem"></div>
+      <div class="jar" id="jarBox"></div>
+
+      <hr style="border:0;border-top:1px dashed var(--rose);margin:1.3rem 0">
+
+      <!-- Compiled Multi-Choice Summary -->
+      <h3 style="font:700 1.65rem var(--hand);color:var(--wine);margin:0 0 .2rem">Your choices summary 💌</h3>
+      <p style="margin:0 0 .5rem;font-size:.88rem">Send this back to Rao so he knows everything Mishi picked:</p>
+      <div class="summary-box" id="summaryText"></div>
+      <button id="copyBtn">📋 Copy My Answers</button>
+      <button id="waBtn" class="alt">💬 Send on WhatsApp</button>
+      <button id="fin" class="alt">✨ Celebrate</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- FIXED BOTTOM NAVIGATION + AUDIO DOCK -->
+<footer id="dock">
+  <button id="prevBtn" class="navbtn alt" aria-label="Previous page">← Back</button>
+
+  <div id="audioPill">
+    <span id="trackLabel">♪ Tap to start</span>
+    <button id="muteBtn" aria-label="Mute or unmute music">Mute</button>
+  </div>
+
+  <button id="nextBtn" class="navbtn" aria-label="Next page">Next Page →</button>
+</footer>
+
+<!-- RAO POP-UP MODAL (TRIGGERS ON QUIZ Q2 — SHOWS YOUR PHOTO!) -->
+<div id="raoModal" role="dialog" aria-modal="true" aria-label="Plot twist">
+  <div class="rao-card">
+    <div class="badge" style="margin-bottom:.3rem">🚨 PLOT TWIST</div>
+    <h3 style="font:700 2rem/1.05 var(--hand);color:var(--wine);margin:.2rem 0">No, it’s Rao!! 😎💖</h3>
+    <!-- Automatically uses images/usfunny.jpg (or images/rao.jpg if you upload one) -->
+    <div class="ph">
+      <span>Rao 😎</span>
+      <img src="images/usfunny.jpg" alt="Rao" style="object-position:75% 25%" onerror="this.remove()">
+    </div>
+    <p id="raoModalSub" style="margin:.5rem 0 .8rem;font-size:.95rem">Nice try Mishi, Hershey’s and tulips are great—but we both know Rao is #1.</p>
+    <button id="closeRaoBtn">Okay fine, it’s Rao ♡</button>
+  </div>
+</div>
+
+<!-- FULL-SCREEN PHOTO LIGHTBOX -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div>
+    <div class="ph" id="lbph"></div>
+    <p id="lbcap"></p>
+    <button id="lp" aria-label="Previous photo">‹</button>
+    <button id="lc">Close ✕</button>
+    <button id="ln" aria-label="Next photo">›</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   ✏️ EASY CUSTOMIZATION CONFIG
+   ============================================================================ */
+const CONFIG = {
+  // 1. MUSIC MP3 LINKS: Keep 'music/...' OR paste direct .mp3 URLs
+  romanticSongUrl: "music/oursong.mp3",
+  romanticTitle:   "Our Song",
+  romanticArtist:  "Soundtrack for Anoushey & Mishi",
+
+  sidhuSongUrl:    "music/sidhu.mp3",
+  sidhuLabel:      "🕶️ Sidhu Moosewala Mode",
+
+  softSongUrl:     "music/soft.mp3",
+  softLabel:       "🌙 Soft Quiet Corner",
+
+  // 2. OPTIONAL: Add Rao's WhatsApp number with country code (e.g. "923001234567")
+  yourWhatsAppNumber: "",
+
+  // 3. YOUR 8 UPLOADED PHOTOS DISTRIBUTED ACROSS ALL 6 PAGES
+  photos: [
+    // Page 1 (2 photos)
+    { file: "images/lift.jpg",       cap: "Mirror selfie supremacy (feat. Mishi’s peace sign).", slot: "photos-p1", sticker: "🌸" },
+    { file: "images/nandos.jpg",     cap: "Nando’s dates > everything else.",                   slot: "photos-p1", sticker: "✨" },
+    // Page 2 (2 photos)
+    { file: "images/coffee.jpeg",    cap: "Powered by iced coffee and pure attitude.",          slot: "photos-p2", sticker: "☕" },
+    { file: "images/usfunny.jpg",    cap: "Zero seriousness whenever we’re together.",          slot: "photos-p2", sticker: "😜" },
+    // Page 3 (1 photo - Sidhu Moosewala Uncle PSA)
+    { file: "images/anudriving.jpg", cap: "Mishi behind the wheel (local uncles beware).",     slot: "photos-p3", sticker: "🕶️" },
+    // Page 4 (1 photo - Quiz & Plans)
+    { file: "images/uscafe.jpg",     cap: "10/10 chaos on every single outing.",                slot: "photos-p4", sticker: "👑" },
+    // Page 5 (1 photo - Soft Quiet Corner)
+    { file: "images/anusleep.jpg",   cap: "Even fast asleep, Mishi is my favourite view.",      slot: "photos-p5", sticker: "🌙" },
+    // Page 6 (1 photo - Forever)
+    { file: "images/uswall.jpg",     cap: "Late nights & my favourite person, Anoushey.",      slot: "photos-p6", sticker: "🤍" }
+  ],
+
+  // Optional bonus slots (auto-appear ONLY if you add photo9.jpg ... photo14.jpg later!)
+  bonusPhotos: [
+    { file: "images/photo9.jpg",  cap: "Another favourite memory.", slot: "photos-p2", sticker: "🍓" },
+    { file: "images/photo10.jpg", cap: "Us being iconic again.",    slot: "photos-p3", sticker: "🔊" },
+    { file: "images/photo11.jpg", cap: "Best company always.",      slot: "photos-p4", sticker: "🍫" },
+    { file: "images/photo12.jpg", cap: "Easy days with Mishi.",     slot: "photos-p5", sticker: "☁️" },
+    { file: "images/photo13.jpg", cap: "A day I’d replay twice.",   slot: "photos-p6", sticker: "⭐" },
+    { file: "images/photo14.jpg", cap: "Here’s to more of us.",     slot: "photos-p1", sticker: "💌" }
+  ],
+
+  // 4. FLIP CARDS ON PAGE 2
+  reasons: [
+    ["Anoushey’s smile", "It resets my entire mood in half a second. No exceptions."],
+    ["Mishi’s laugh", "I will gladly make terrible jokes just to hear it again."],
+    ["Your little expressions", "I can read your whole story from one raised eyebrow."],
+    ["Ordinary days with you", "A random Tuesday suddenly feels like an actual event."],
+    ["How easy you feel", "Being completely myself around you is effortless. That’s rare."],
+    ["Simply being you", "Funny, warm, a little chaotic, and genuinely irreplaceable."]
+  ],
+
+  // 5. RANDOM COMPLIMENTS ON PAGE 2
+  compliments: [
+    "Fact #1: You make even boring errands feel like a road trip.",
+    "Fact #2: Nobody pulls off dramatic reactions better than Mishi.",
+    "Fact #3: You are effortlessly pretty even when you claim you look tired.",
+    "Fact #4: Talking to Anoushey is easily the best part of Rao’s day."
+  ]
+};
+/* ============================================================================ */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+let toastT;
+function toast(t){
+  const e=$('#toast');e.textContent=t;e.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2900);
+}
+function burst(list,n=22){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');s.className='up';s.textContent=list[i%list.length];
+    s.style.cssText=`left:${Math.random()*94}vw;bottom:-24px;font-size:${18+Math.random()*22}px;--x:${(Math.random()-.5)*140}px;--r:${(Math.random()-.5)*480}deg;animation-delay:${Math.random()*.45}s`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3000);
+  }
+}
+const HEARTS=['💖','💗','💕','✨','💌','🤍'];
+
+if(!reduce)for(let i=0;i<7;i++){
+  const s=document.createElement('span');s.className='fl';s.textContent=['✿','♡','✦','❀'][i%4];
+  s.style.cssText=`left:${i*13+Math.random()*5}vw;font-size:${14+Math.random()*14}px;color:var(--rose);animation-duration:${18+Math.random()*12}s;animation-delay:-${Math.random()*18}s`;
+  document.body.appendChild(s);
+}
+
+/* ==================== MULTI-TRACK PAGE AUDIO ENGINE ==================== */
+const tracks = {
+  romantic: $('#aud-romantic'),
+  sidhu:    $('#aud-sidhu'),
+  soft:     $('#aud-soft')
+};
+tracks.romantic.src = CONFIG.romanticSongUrl;
+tracks.sidhu.src    = CONFIG.sidhuSongUrl;
+tracks.soft.src     = CONFIG.softSongUrl;
+$('#songT').textContent = CONFIG.romanticTitle;
+$('#songA').textContent = CONFIG.romanticArtist;
+
+let activeTrackKey = null;
+let audioUnlocked = false;
+let isMuted = false;
+
+function fadeAudio(aud, targetVol, duration=420, onDone){
+  if(!aud) return;
+  clearInterval(aud._fadeTimer);
+  const steps = 14;
+  const stepTime = duration / steps;
+  const startVol = aud.volume;
+  const delta = (targetVol - startVol) / steps;
+  let count = 0;
+  aud._fadeTimer = setInterval(()=>{
+    count++;
+    aud.volume = Math.max(0, Math.min(1, startVol + delta * count));
+    if(count >= steps){
+      clearInterval(aud._fadeTimer);
+      aud.volume = targetVol;
+      if(onDone) onDone();
+    }
+  }, stepTime);
+}
+
+function switchTrack(key){
+  if(activeTrackKey === key) return;
+  Object.entries(tracks).forEach(([k, aud])=>{
+    if(k !== key && !aud.paused){
+      fadeAudio(aud, 0, 380, ()=>{ aud.pause(); });
+    }
+  });
+  activeTrackKey = key;
+
+  if(!key){
+    $('#trackLabel').textContent = '♪ Music paused on this page';
+    $('#mus').classList.remove('spin');
+    $('#pp').textContent = '▶ Play';
+    return;
+  }
+
+  const labels = {
+    romantic: `🎵 ${CONFIG.romanticTitle}`,
+    sidhu:    CONFIG.sidhuLabel,
+    soft:     CONFIG.softLabel
+  };
+  $('#trackLabel').textContent = labels[key] || '♪ Playing';
+
+  if(isMuted || !audioUnlocked) return;
+
+  const target = tracks[key];
+  clearInterval(target._fadeTimer);
+  target.volume = 0;
+  target.play().then(()=>{
+    fadeAudio(target, 0.78, 450);
+    if(key === 'romantic'){
+      $('#pp').textContent = '❚❚ Pause';
+      $('#mus').classList.add('spin');
+      $('#aerr').textContent = '';
+    }
+  }).catch(()=>{
+    if(key === 'romantic') $('#aerr').textContent = 'Add your .mp3 file to music/oursong.mp3 ♡';
+  });
+}
+
+function unlockAudio(){
+  if(audioUnlocked) return;
+  audioUnlocked = true;
+  if(activeTrackKey){
+    const k = activeTrackKey;
+    activeTrackKey = null;
+    switchTrack(k);
+  }
+}
+
+$('#muteBtn').onclick = ()=>{
+  audioUnlocked = true;
+  isMuted = !isMuted;
+  $('#muteBtn').textContent = isMuted ? 'Unmute' : 'Mute';
+  if(isMuted){
+    Object.values(tracks).forEach(a=>fadeAudio(a, 0, 250, ()=>a.pause()));
+    $('#mus').classList.remove('spin');
+  } else if(activeTrackKey){
+    const k = activeTrackKey;
+    activeTrackKey = null;
+    switchTrack(k);
+  }
+};
+
+/* Page 1 Player Controls */
+const audR = tracks.romantic;
+$('#pp').onclick = ()=>{
+  unlockAudio();
+  if(audR.paused){
+    isMuted = false;
+    $('#muteBtn').textContent = 'Mute';
+    activeTrackKey = null;
+    switchTrack('romantic');
+  } else {
+    audR.pause();
+    $('#pp').textContent = '▶ Play';
+    $('#mus').classList.remove('spin');
+  }
+};
+audR.ontimeupdate = ()=>{ if(audR.duration) $('#prog').value = (audR.currentTime/audR.duration)*100; };
+$('#prog').oninput = e=>{ if(audR.duration) audR.currentTime = audR.duration * (e.target.value/100); };
+
+/* ==================== PAGE-BY-PAGE NAVIGATION ==================== */
+const pages = $$('.page');
+const tabBar = $('#tabBar');
+let currentPage = 0;
+
+pages.forEach((p, idx)=>{
+  const btn = document.createElement('button');
+  btn.className = 'tab' + (idx === 0 ? ' active' : '');
+  btn.textContent = p.dataset.title;
+  btn.onclick = ()=>goToPage(idx);
+  tabBar.appendChild(btn);
+});
+
+function goToPage(idx){
+  if(idx < 0 || idx >= pages.length) return;
+  pages[currentPage].classList.remove('active');
+  currentPage = idx;
+  const activePage = pages[currentPage];
+  activePage.classList.add('active');
+
+  $$('.tab').forEach((t, i)=>{
+    t.classList.toggle('active', i === currentPage);
+    if(i === currentPage) t.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  });
+  $('#bar').style.width = (((currentPage + 1) / pages.length) * 100) + '%';
+
+  $('#prevBtn').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+  $('#nextBtn').textContent = (currentPage === pages.length - 1) ? 'Start Over ↺' : 'Next Page →';
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  const pageTrack = activePage.dataset.track || null;
+  switchTrack(pageTrack);
+}
+
+$('#prevBtn').onclick = ()=>goToPage(currentPage - 1);
+$('#nextBtn').onclick = ()=>{
+  unlockAudio();
+  if(currentPage === pages.length - 1) goToPage(0);
+  else goToPage(currentPage + 1);
+};
+
+/* ==================== 0. ENVELOPE INTRO ==================== */
+document.body.style.overflow = 'hidden';
+$('#openBtn').onclick = ()=>{
+  unlockAudio();
+  $('#env').classList.add('open');
+  $('#openBtn').disabled = true;
+  setTimeout(()=>{$('#stage1').style.display='none';$('#letter').style.display='block'},1300);
+};
+$('#enterBtn').onclick = ()=>{
+  unlockAudio();
+  $('#intro').classList.add('gone');
+  document.body.style.overflow = '';
+  burst(HEARTS, 14);
+  goToPage(0);
+};
+
+/* ==================== DISTRIBUTED PHOTOS + LIGHTBOX ==================== */
+const allGalleryPhotos = [...CONFIG.photos];
+let curPhoto = 0;
+
+function createPolaroid(p, galleryIndex, isBonus=false){
+  const holder = $('#' + p.slot);
+  if(!holder) return;
+  const b = document.createElement('button');
+  b.className = 'pol';
+  b.style.transform = `rotate(${(galleryIndex%2?1:-1)*(1.2 + (galleryIndex%3))}deg)`;
+  if(isBonus) b.style.display = 'none';
+  b.setAttribute('aria-label', `Open photo: ${p.cap}`);
+
+  const ph = document.createElement('div');
+  ph.className = 'ph';
+  const span = document.createElement('span');
+  span.textContent = `📷 ${p.file}`;
+  const img = document.createElement('img');
+  img.src = p.file;
+  img.alt = p.cap;
+  img.loading = 'lazy';
+
+  img.onload = ()=>{
+    if(isBonus){
+      b.style.display = '';
+      holder.classList.remove('single');
+    }
+  };
+  img.onerror = ()=>{
+    // Fallback between .jpeg and .jpg automatically
+    if(!img.dataset.triedAlt){
+      img.dataset.triedAlt = '1';
+      if(p.file.endsWith('.jpeg')) img.src = p.file.replace(/\.jpeg$/, '.jpg');
+      else if(p.file.endsWith('.jpg')) img.src = p.file.replace(/\.jpg$/, '.jpeg');
+      return;
+    }
+    if(isBonus) b.remove();
+    else img.remove();
+  };
+
+  ph.append(span, img);
+  const sticker = document.createElement('i');
+  sticker.textContent = p.sticker;
+  const small = document.createElement('small');
+  small.textContent = p.cap;
+
+  b.append(sticker, ph, small);
+  b.onclick = ()=>{
+    const idx = allGalleryPhotos.indexOf(p);
+    openLb(idx >= 0 ? idx : 0);
+  };
+  holder.appendChild(b);
+}
+
+CONFIG.photos.forEach((p, idx)=>createPolaroid(p, idx, false));
+CONFIG.bonusPhotos.forEach((p, idx)=>{
+  const probe = new Image();
+  probe.onload = ()=>{
+    allGalleryPhotos.push(p);
+    createPolaroid(p, CONFIG.photos.length + idx, false);
+    $('#' + p.slot)?.classList.remove('single');
+  };
+  probe.src = p.file;
+});
+
+function openLb(i){
+  curPhoto = (i + allGalleryPhotos.length) % allGalleryPhotos.length;
+  const p = allGalleryPhotos[curPhoto];
+  $('#lbph').innerHTML = `<span>📷 ${p.file}</span><img src="${p.file}" alt="${p.cap}" onerror="if(!this.dataset.a){this.dataset.a=1;this.src=this.src.endsWith('.jpeg')?this.src.replace('.jpeg','.jpg'):this.src.replace('.jpg','.jpeg');}else{this.remove();}">`;
+  $('#lbcap').textContent = `${curPhoto + 1}/${allGalleryPhotos.length} — ${p.cap}`;
+  $('#lb').classList.add('show');
+  $('#lc').focus();
+}
+const closeLb = ()=>$('#lb').classList.remove('show');
+$('#lc').onclick = closeLb;
+$('#lp').onclick = ()=>openLb(curPhoto - 1);
+$('#ln').onclick = ()=>openLb(curPhoto + 1);
+$('#lb').onclick = e=>{if(e.target.id === 'lb') closeLb()};
+addEventListener('keydown', e=>{
+  if($('#raoModal').classList.contains('show') && e.key === 'Escape') closeRaoModal();
+  if(!$('#lb').classList.contains('show')) return;
+  if(e.key === 'Escape') closeLb();
+  if(e.key === 'ArrowLeft') openLb(curPhoto - 1);
+  if(e.key === 'ArrowRight') openLb(curPhoto + 1);
+});
+
+/* ==================== PAGE 2: FLIP CARDS & COMPLIMENTS ==================== */
+CONFIG.reasons.forEach(([f,b])=>{
+  const e = document.createElement('button');
+  e.className = 'flip';
+  e.setAttribute('aria-pressed','false');
+  e.innerHTML = `<div><span class="f">${f}</span><span class="b">${b}</span></div>`;
+  e.onclick = ()=>{
+    e.classList.toggle('on');
+    e.setAttribute('aria-pressed', e.classList.contains('on'));
+  };
+  $('#rs').appendChild(e);
+});
+
+let compIdx = 0;
+$('#complimentBtn').onclick = ()=>{
+  $('#complimentMsg').textContent = CONFIG.compliments[compIdx++ % CONFIG.compliments.length];
+  burst(['✨','💖','🌸'], 10);
+};
+
+/* ==================== PAGE 3: SIDHU MOOSEWALA UNCLE PSA ==================== */
+$('#btnGuilty').onclick = ()=>{
+  unlockAudio();
+  switchTrack('sidhu');
+  $('#uncleStage').innerHTML = `<span class="wob">👴</span><span class="wob">💥</span> 🕶️🔊`;
+  $('#psaMsg').textContent = 'Verdict: Guilty as charged, Mishi. Three uncles just dropped their biscuits.';
+  burst(['🕶️','🔊','🎶','👴'], 18);
+};
+$('#btnUncles').onclick = ()=>{
+  unlockAudio();
+  switchTrack('sidhu');
+  $('#uncleStage').innerHTML = `<span class="wob">👴</span>🕶️💃🔥`;
+  $('#psaMsg').textContent = 'Update: Uncle Ji is now nodding to the beat. Anoushey wins.';
+  burst(['🔥','🎶','🕶️'], 18);
+};
+$('#btnBass').onclick = ()=>{
+  unlockAudio();
+  switchTrack('sidhu');
+  $('#uncleStage').innerHTML = `🔊<span class="wob">👴</span><span class="wob">☕</span>🔊`;
+  $('#psaMsg').textContent = 'MAXIMUM BASS ACTIVATED. Pray for the neighborhood.';
+  burst(['🔊','🎶','💥'], 22);
+};
+
+/* ==================== PAGE 4: PERSONAL QUIZ & MULTI-CHOICE ==================== */
+let quizPrincessResult = "Not answered yet";
+let quizLikesResult    = "Not picked yet";
+
+/* Quiz Q1: Rao's Favourite Disney Princess */
+function evaluatePrincess(){
+  const input = $('#princessInput');
+  const raw = input.value.trim();
+  const msg = $('#princessMsg');
+
+  if(!raw){
+    msg.textContent = 'Type a guess first, Mishi! 😉';
+    input.classList.remove('shake');
+    void input.offsetWidth;
+    input.classList.add('shake');
+    return;
+  }
+
+  const isHer = /\b(me|myself|anoushey|mishi|i|im|i'm|moi|you|ur girl|your girl|wife|wifey|queen)\b/i.test(raw);
+  if(isHer){
+    msg.style.color = 'var(--wine)';
+    msg.textContent = 'CORRECT!! Obviously it’s Anoushey (Mishi) 👑💖';
+    quizPrincessResult = `Guessed "${raw}" — Correct (Anoushey 👑)`;
+    burst(['👑','💖','✨','🌸'], 26);
+  } else {
+    msg.style.color = 'var(--red)';
+    msg.textContent = 'It’s Anoushey u dumboo!! 🤦‍♂️👑 (Try typing the real answer 😉)';
+    quizPrincessResult = `Guessed "${raw}" (got called dumboo 😂)`;
+    input.classList.remove('shake');
+    void input.offsetWidth;
+    input.classList.add('shake');
+  }
+  updateSummary();
+}
+$('#checkPrincessBtn').onclick = evaluatePrincess;
+$('#princessInput').onkeydown = e=>{ if(e.key === 'Enter') evaluatePrincess(); };
+
+/* Quiz Q2: What does Anoushey like? -> Pop-up with Rao's picture! */
+const raoModal = $('#raoModal');
+function closeRaoModal(){ raoModal.classList.remove('show'); }
+$('#closeRaoBtn').onclick = closeRaoModal;
+raoModal.onclick = e=>{ if(e.target === raoModal) closeRaoModal(); };
+
+$$('#anousheyLikesOpts button').forEach(btn=>{
+  btn.onclick = ()=>{
+    $$('#anousheyLikesOpts button').forEach(b=>b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const chosen = btn.textContent.trim();
+    $('#likesMsg').textContent = `Wrong! It’s Rao!! 😉💖`;
+    $('#raoModalSub').textContent = `You picked "${chosen}", Mishi—cute try, but we both know Rao is your #1 favourite thing.`;
+    quizLikesResult = `Picked "${chosen}" → Corrected to RAO 😎`;
+    updateSummary();
+    raoModal.classList.add('show');
+    burst(['😎','💖','✨'], 20);
+  };
+});
+
+/* Multi-Choice Preferences */
+const multiAnswers = {
+  "Saturday Nashta": new Set(),
+  "Date Vibes": new Set(),
+  "Food Cravings": new Set(),
+  "What Makes Her Smile": new Set()
+};
+let adventuresVerdict = "Pending";
+
+function updateSummary(){
+  const fmt = set => set.size ? [...set].join(', ') : 'None selected yet';
+  const jarList = ideas.length ? ideas.join(', ') : 'None added yet';
+  $('#summaryText').textContent =
+`Anoushey (Mishi)’s Picks & Quiz ♡
+• Rao’s Fav Princess: ${quizPrincessResult}
+• What Anoushey Likes Most: ${quizLikesResult}
+• Saturday Nashta: ${fmt(multiAnswers["Saturday Nashta"])}
+• Date Vibes: ${fmt(multiAnswers["Date Vibes"])}
+• Food Cravings: ${fmt(multiAnswers["Food Cravings"])}
+• What Makes Her Smile: ${fmt(multiAnswers["What Makes Her Smile"])}
+• Million Adventures?: ${adventuresVerdict}
+• Wish Jar Ideas: ${jarList}`;
+}
+
+$$('.multi-opts').forEach(group=>{
+  const category = group.dataset.q;
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.onclick = ()=>{
+      const label = btn.textContent.trim();
+      btn.classList.toggle('picked');
+      if(btn.classList.contains('picked')){
+        multiAnswers[category].add(label);
+        toast('Added: ' + label);
+      } else {
+        multiAnswers[category].delete(label);
+      }
+      updateSummary();
+    };
+  });
+});
+
+/* ==================== PAGE 5: SOFT QUIET CORNER ==================== */
+const STAY = [
+  'Right here with you, Anoushey. No rushing. 🤍',
+  'Just you, me, and a quiet minute.',
+  'My favourite place to be, Mishi.'
+];
+let si = 0;
+$('#stay').onclick = ()=>{
+  unlockAudio();
+  switchTrack('soft');
+  $('#stayMsg').textContent = STAY[si++ % STAY.length];
+  burst(['✦','✧','🤍'], 12);
+};
+
+/* ==================== PAGE 6: WISH JAR, PLAYFUL NO & SEND BACK ==================== */
+let noHops = 0;
+const noBtn = $('#noAdvBtn');
+function dodgeNo(){
+  if(reduce) return;
+  noHops++;
+  const dx = [-45, 50, -35, 40][noHops % 4];
+  const dy = [-14, 12, -18, 10][noHops % 4];
+  noBtn.style.transform = `translate(${dx}px, ${dy}px) rotate(${noHops * 6}deg)`;
+  if(noHops >= 3) $('#advGameMsg').textContent = 'Nice try Mishi, that button is allergic to being clicked 😉';
+}
+noBtn.onmouseenter = dodgeNo;
+noBtn.ontouchstart = dodgeNo;
+noBtn.onclick = ()=>{
+  $('#advGameMsg').textContent = 'Error 404: "No" is not supported for Anoushey. Try the other button ♡';
+};
+
+$('#yesAdvBtn').onclick = ()=>{
+  adventuresVerdict = 'YES, 100% ♡';
+  updateSummary();
+  $('#advGameBtns').innerHTML = `<span style="font-size:2.2rem">💖🥞🌍✨</span>`;
+  $('#advGameMsg').textContent = 'Locked in! No take-backs, Anoushey.';
+  burst(HEARTS, 36);
+};
+
+/* Wish Jar */
+let ideas = [];
+try{ideas = JSON.parse(localStorage.getItem('anoushey_jar') || '[]')}catch(e){}
+function saveJar(){try{localStorage.setItem('anoushey_jar', JSON.stringify(ideas))}catch(e){}}
+function drawJar(){
+  $('#jarBox').innerHTML = '';
+  ideas.forEach(t=>{
+    const n = document.createElement('span');n.className = 'note';n.textContent = t;
+    $('#jarBox').appendChild(n);
+  });
+  updateSummary();
+}
+function addIdea(t){
+  t = t.trim(); if(!t) return;
+  ideas.push(t); saveJar(); drawJar(); $('#idea').value = '';
+  burst(['📝','💗'], 6);
+}
+$('#addIdea').onclick = ()=>addIdea($('#idea').value);
+$('#idea').onkeydown = e=>{if(e.key === 'Enter') addIdea(e.target.value)};
+['Late-night ice cream','Sunset drive','Cook together','Rainy-day movie'].forEach(t=>{
+  const b = document.createElement('button');b.className = 'alt';b.textContent = '+ ' + t;
+  b.onclick = ()=>addIdea(t);$('#chips').appendChild(b);
+});
+drawJar();
+
+$('#copyBtn').onclick = ()=>{
+  const txt = $('#summaryText').textContent;
+  navigator.clipboard?.writeText(txt).then(()=>toast('Copied! Paste and send it to Rao 💌')).catch(()=>toast('Select and copy the box above ♡'));
+};
+$('#waBtn').onclick = ()=>{
+  const txt = encodeURIComponent($('#summaryText').textContent);
+  const num = CONFIG.yourWhatsAppNumber.replace(/\D/g,'');
+  window.open(num ? `https://wa.me/${num}?text=${txt}` : `https://wa.me/?text=${txt}`, '_blank');
+};
+$('#fin').onclick = ()=>{
+  burst(HEARTS.concat(['🌸','✨']), 45);
+  toast('Here’s to more of us, Anoushey. 🤍');
+};
+
+/* Initialize initial progress bar */
+$('#bar').style.width = ((1 / pages.length) * 100) + '%';
+</script>
+</body>
+</html>
